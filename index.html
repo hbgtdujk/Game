@@ -1,0 +1,123 @@
+﻿
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Наша история ♡</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Игровая библиотека Phaser -->
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js"></script>
+</head>
+
+<body>
+    <main id="game-wrapper">
+
+        <!-- Игровая сцена -->
+        <div id="game"></div>
+
+        <!-- Заставка -->
+        <section id="intro" class="screen">
+            <div class="intro-content">
+                <p class="eyebrow">A LITTLE STORY ABOUT US</p>
+                <h1>Наша история</h1>
+                <p>Двенадцать месяцев. Тысячи воспоминаний. Мы.</p>
+                <button id="start-button">Начать историю ♡</button>
+            </div>
+        </section>
+
+        <!-- Подсказка -->
+        <div id="game-hint" class="game-hint hidden">
+            Нажми на цифру, чтобы продолжить ♡
+        </div>
+
+        <!-- Календарь -->
+        <section id="calendar-modal" class="modal hidden">
+            <div class="modal-panel calendar-panel">
+
+                <button class="close-button" id="close-calendar">×</button>
+
+                <p class="eyebrow">НАШИ ВОСПОМИНАНИЯ</p>
+                <h2 id="calendar-heading">Январь 2026</h2>
+
+                <div class="calendar-weekdays">
+                    <span>Пн</span>
+                    <span>Вт</span>
+                    <span>Ср</span>
+                    <span>Чт</span>
+                    <span>Пт</span>
+                    <span>Сб</span>
+                    <span>Вс</span>
+                </div>
+
+                <div id="calendar-days" class="calendar-days"></div>
+
+                <p class="calendar-note">
+                    Нажми на дату с сердечком, чтобы открыть воспоминание.
+                </p>
+
+                <button id="continue-button" class="secondary-button hidden">
+                    Продолжить путешествие →
+                </button>
+            </div>
+        </section>
+
+        <!-- Карточка Polaroid -->
+        <section id="memory-modal" class="modal hidden">
+            <div class="modal-panel memory-panel">
+
+                <button class="close-button" id="close-memory">×</button>
+
+                <div class="polaroid">
+                    <button class="photo-arrow" id="prev-photo">‹</button>
+
+                    <img id="memory-photo-view" alt="Наше воспоминание">
+
+                    <button class="photo-arrow" id="next-photo">›</button>
+
+                    <div class="polaroid-caption" id="polaroid-caption"></div>
+                </div>
+
+                <div class="memory-description">
+                    <p class="eyebrow" id="memory-date"></p>
+                    <h2 id="memory-title-view"></h2>
+                    <p id="memory-text-view"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Финал -->
+        <section id="ending-modal" class="modal hidden">
+
+            <canvas id="fireworks-canvas"></canvas>
+
+            <div class="modal-panel ending-panel">
+
+                <p class="eyebrow">НАША ИСТОРИЯ</p>
+                <h2>С наступающим! ♡</h2>
+
+                <p id="ending-letter">
+                    Этот год был очень насыщен яркими моментами.
+                    Спасибо за каждый момент, который мы прожили вместе и за то, что ты всегда оставался рядом.
+                    Я хочу, чтобы впереди у нас было ещё больше историй,
+                    которые однажды станут воспоминаниями.
+                </p>
+
+                <button id="restart-button" class="primary-button">
+                    Посмотреть ещё раз
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Сначала загружаются воспоминания, затем игра -->
+    <script src="memories.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
